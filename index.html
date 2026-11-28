@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Antimatter Dimensions</title>
+  <title>Cimentions</title>
 </head>
 <body>
   <script src="./metanum.js"></script>
   <script src="./format-metanum.js"></script>
   <script>
-// Antimatter Dimensions - Simple JavaScript Implementation
+// Cimentions - Simple JavaScript Implementation
 
 document.body.innerHTML = `
   <div style="font-family:Arial;max-width:500px;margin:40px auto;text-align:center;">
-    <h2>Antimatter Dimensions</h2>
+    <h2>Cimentions</h2>
     <p>Antimatter: <span id="antimatter">0</span></p>
     <div id="dimensions"></div>
     <hr>
@@ -22,13 +22,13 @@ document.body.innerHTML = `
 `;
 
 const DIMENSIONS = [
-  { name: "First Dimension", baseCost: 10, multiplier: 1 },
-  { name: "Second Dimension", baseCost: 100, multiplier: 1 },
-  { name: "Third Dimension", baseCost: 1000, multiplier: 1 },
-  { name: "Fourth Dimension", baseCost: 10000, multiplier: 1 }
+  { name: "First Cimention", baseCost: 10, multiplier: 1 },
+  { name: "Second Cimention", baseCost: 100, multiplier: 1 },
+  { name: "Third Cimention", baseCost: 1000, multiplier: 1 },
+  { name: "Fourth Cimention", baseCost: 10000, multiplier: 1 }
 ];
 
-let antimatter = 0;
+let antimatter = 10;
 let dims = [
   { amount: 0, cost: DIMENSIONS[0].baseCost },
   { amount: 0, cost: DIMENSIONS[1].baseCost },
@@ -71,7 +71,7 @@ function buyDimension(dim) {
 
 function resetGame() {
   if (confirm('Reset the game?')) {
-    antimatter = 0;
+    antimatter = 10;
     for (let i = 0; i < dims.length; i++) {
       dims[i].amount = 0;
       dims[i].cost = DIMENSIONS[i].baseCost;
