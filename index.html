@@ -6,6 +6,8 @@
   <title>Antimatter Dimensions</title>
 </head>
 <body>
+  <script src="./metanum.js"></script>
+  <script src="./format-metanum.js"></script>
   <script>
 // Antimatter Dimensions - Simple JavaScript Implementation
 
@@ -34,15 +36,19 @@ let dims = [
   { amount: 0, cost: DIMENSIONS[3].baseCost }
 ];
 
+function formatNumber(value) {
+  return format(MetaNum(value));
+}
+
 function updateDisplay() {
-  document.getElementById('antimatter').textContent = Math.floor(antimatter);
+  document.getElementById('antimatter').textContent = formatNumber(Math.floor(antimatter));
   let html = "";
   for (let i = 0; i < DIMENSIONS.length; i++) {
     html += `
       <div style="margin-bottom:12px;">
         <b>${DIMENSIONS[i].name}</b><br>
-        Amount: <span id="dim_amt_${i}">${dims[i].amount}</span><br>
-        <button id="buy_dim_${i}">Buy (${dims[i].cost} antimatter)</button>
+        Amount: <span id="dim_amt_${i}">${formatNumber(dims[i].amount)}</span><br>
+        <button id="buy_dim_${i}">Buy (${formatNumber(dims[i].cost)} antimatter)</button>
       </div>
     `;
   }
